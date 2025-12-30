@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Adiii ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:'Poppins',sans-serif;
+    overflow-y:auto;
+}
+
+.container{
+    max-width:90%;
+    margin:40px auto;
+    text-align:center;
+    background:rgba(255,255,255,0.28);
+    backdrop-filter:blur(10px);
+    border-radius:22px;
+    padding:35px 22px 40px;
+    box-shadow:0 0 35px rgba(255,255,255,0.6);
+    animation:fadeIn 1.8s ease;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3em;
+    color:#b30059;
+    margin-bottom:10px;
+}
+
+/* Adiii name */
+.aditi-name{
+    font-family:'Great Vibes',cursive;
+    font-size:2.4em;
+    color:#7a0038;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+/* Music button */
+#playBtn{
+    background:#b30059;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:20px;
+    font-size:0.9em;
+    cursor:pointer;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+/* Quote */
+.quote{
+    font-style:italic;
+    font-size:1em;
+    color:#4a0030;
+    margin-bottom:25px;
+}
+
+/* Messages */
+.message{
+    font-size:1em;
+    color:#3a0025;
+    line-height:1.8;
+    min-height:100px;
+}
+
+.extra-message{
+    margin-top:22px;
+    font-size:0.95em;
+    color:#3a0025;
+    line-height:1.8;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+/* From name */
+.from{
+    margin-top:35px;
+    font-family:'Great Vibes',cursive;
+    font-size:1.4em;
+    color:#5a0030;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+    0%{opacity:0.5;}
+    50%{opacity:1;}
+    100%{opacity:0.5;}
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:18px;
+    animation:floatUp 7s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-120vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_0e9b3d84ff.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>Happy New Year</h1>
+    <div class="aditi-name">Adiii ✨</div>
+
+    <!-- Play Music Button -->
+    <button id="playBtn">🎵 Play Music</button>
+
+    <div class="quote">
+        “Every new year brings new hopes,  
+        but some bonds become even more beautiful with time.”
+    </div>
+
+    <!-- First message (typing) -->
+    <div id="typing" class="message"></div>
+
+    <!-- Second message -->
+    <div id="extra" class="extra-message">
+        2025 se hamare bich thodi anban kahu ya kuch or,  
+        pr chahta hu ki yeh saal aisa na ho to koshish yehi rahegi,  
+        this year will best.<br><br>
+        Happy New Year once more time Adii ❤️🌸
+    </div>
+
+    <!-- From -->
+    <div class="from">
+        — From Sunil Vaishnav 💖
+    </div>
+
+</div>
+
+<script>
+/* Typing effect */
+const text = `I wish this new year brings more smile, more laughter,
+more crazy moments, more cravings,
+more happiness, in your life.`;
+
+let i = 0;
+const typingDiv = document.getElementById("typing");
+const extraDiv = document.getElementById("extra");
+
+function typeText(){
+    if(i < text.length){
+        typingDiv.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+        i++;
+        setTimeout(typeText, 45);
+    } else {
+        setTimeout(() => {
+            extraDiv.style.opacity = 1;
+        }, 800);
+    }
+}
+typeText();
+
+/* Music play */
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("playBtn");
+
+btn.addEventListener("click", () => {
+    music.play();
+    btn.style.display = "none";
+});
+
+/* Hearts */
+function heart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,600);
+</script>
+
+</body>
+</html>
